@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Primary SEO -->
+  <title>BhagavadGPT – AI Spiritual Guide Based on the Bhagavad Gita</title>
+  <meta name="description" content="BhagavadGPT is a free AI chatbot that answers your life questions with wisdom from the Bhagavad Gita. Get personalized guidance on stress, purpose, relationships, and more." />
+  <meta name="keywords" content="Bhagavad Gita AI, Gita chatbot, spiritual AI, Krishna wisdom, Bhagavad Gita guidance, AI spiritual guide, Gita questions, BhagavadGPT" />
+  <link rel="canonical" href="https://bhagvadgpt.in/" />
+
+  <!-- Open Graph (for social sharing) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://bhagvadgpt.in/" />
+  <meta property="og:title" content="BhagavadGPT – AI Spiritual Guide Based on the Bhagavad Gita" />
+  <meta property="og:description" content="Ask your questions, receive wisdom from 700 verses of the Bhagavad Gita. BhagavadGPT is a free AI guide grounded in ancient Sanskrit scripture." />
+  <meta property="og:image" content="https://bhagvadgpt.in/og-image.png" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="BhagavadGPT – AI Spiritual Guide Based on the Bhagavad Gita" />
+  <meta name="twitter:description" content="Ask your questions, receive wisdom from 700 verses of the Bhagavad Gita." />
+
+  <!-- Structured Data (JSON-LD) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "BhagavadGPT",
+    "url": "https://bhagvadgpt.in",
+    "description": "An AI spiritual guide that answers life questions using wisdom from all 700 verses of the Bhagavad Gita.",
+    "applicationCategory": "LifestyleApplication",
+    "operatingSystem": "Web",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "author": {
+      "@type": "Organization",
+      "name": "BhagavadGPT"
+    }
+  }
+  </script>
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --saffron: #E8871A;
+      --saffron-light: #F5A93C;
+      --gold: #C9A84C;
+      --dark: #0F0A02;
+      --dark-card: #1A1206;
+      --text: #EDE0C8;
+      --text-muted: #9C8A6E;
+      --border: rgba(201, 168, 76, 0.2);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Georgia', serif;
+      background-color: var(--dark);
+      color: var(--text);
+      line-height: 1.7;
+      min-height: 100vh;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1rem 2rem;
+      background: rgba(15, 10, 2, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-logo {
+      font-size: 1.25rem;
+      font-weight: bold;
+      color: var(--saffron-light);
+      text-decoration: none;
+      letter-spacing: 0.03em;
+    }
+
+    .nav-cta {
+      background: var(--saffron);
+      color: #fff;
+      padding: 0.5rem 1.25rem;
+      border-radius: 6px;
+      text-decoration: none;
+      font-family: system-ui, sans-serif;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: background 0.2s;
+    }
+    .nav-cta:hover { background: var(--saffron-light); }
+
+    /* ── HERO ── */
+    .hero {
+      text-align: center;
+      padding: 5rem 1.5rem 4rem;
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    .hero-om {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+      display: block;
+      opacity: 0.8;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      color: var(--saffron-light);
+      line-height: 1.2;
+      margin-bottom: 1.25rem;
+    }
+
+    .hero h1 span {
+      color: var(--gold);
+    }
+
+    .hero p {
+      font-size: 1.15rem;
+      color: var(--text-muted);
+      max-width: 580px;
+      margin: 0 auto 2.5rem;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      display: inline-block;
+      background: var(--saffron);
+      color: #fff;
+      padding: 0.85rem 2rem;
+      border-radius: 8px;
+      text-decoration: none;
+      font-family: system-ui, sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      transition: background 0.2s, transform 0.1s;
+    }
+    .btn-primary:hover { background: var(--saffron-light); transform: translateY(-1px); }
+
+    .btn-secondary {
+      display: inline-block;
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      padding: 0.85rem 2rem;
+      border-radius: 8px;
+      text-decoration: none;
+      font-family: system-ui, sans-serif;
+      font-size: 1rem;
+      font-weight: 600;
+      transition: background 0.2s;
+    }
+    .btn-secondary:hover { background: rgba(201, 168, 76, 0.08); }
+
+    /* ── DIVIDER ── */
+    .divider {
+      text-align: center;
+      color: var(--border);
+      font-size: 1.5rem;
+      letter-spacing: 0.5rem;
+      margin: 1rem 0;
+    }
+
+    /* ── WHAT IS ── */
+    section {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 4rem 1.5rem;
+    }
+
+    .section-label {
+      font-family: system-ui, sans-serif;
+      font-size: 0.75rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--saffron);
+      margin-bottom: 0.75rem;
+    }
+
+    h2 {
+      font-size: clamp(1.5rem, 3vw, 2rem);
+      color: var(--text);
+      margin-bottom: 1rem;
+    }
+
+    .lead {
+      font-size: 1.1rem;
+      color: var(--text-muted);
+      max-width: 640px;
+    }
+
+    /* ── FEATURES ── */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.25rem;
+      margin-top: 2.5rem;
+    }
+
+    .feature-card {
+      background: var(--dark-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.5rem;
+    }
+
+    .feature-icon {
+      font-size: 1.75rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .feature-card h3 {
+      font-size: 1rem;
+      color: var(--saffron-light);
+      margin-bottom: 0.5rem;
+      font-family: system-ui, sans-serif;
+      font-weight: 600;
+    }
+
+    .feature-card p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    /* ── SAMPLE QS ── */
+    .questions-section {
+      background: var(--dark-card);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .questions-section > div {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 4rem 1.5rem;
+    }
+
+    .questions-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+
+    .question-pill {
+      background: rgba(232, 135, 26, 0.08);
+      border: 1px solid rgba(232, 135, 26, 0.25);
+      border-radius: 8px;
+      padding: 1rem 1.25rem;
+      font-size: 0.95rem;
+      color: var(--text);
+      font-style: italic;
+    }
+
+    .question-pill::before {
+      content: '"';
+      color: var(--saffron);
+      font-size: 1.2rem;
+      font-style: normal;
+    }
+    .question-pill::after {
+      content: '"';
+      color: var(--saffron);
+      font-size: 1.2rem;
+      font-style: normal;
+    }
+
+    /* ── HOW IT WORKS ── */
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 2rem;
+      margin-top: 2.5rem;
+      counter-reset: steps;
+    }
+
+    .step {
+      position: relative;
+      padding-left: 0;
+      counter-increment: steps;
+    }
+
+    .step-number {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 2.25rem;
+      height: 2.25rem;
+      border-radius: 50%;
+      background: rgba(232, 135, 26, 0.15);
+      border: 1px solid var(--saffron);
+      color: var(--saffron);
+      font-family: system-ui, sans-serif;
+      font-weight: 700;
+      font-size: 0.95rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .step h3 {
+      font-size: 1rem;
+      color: var(--text);
+      margin-bottom: 0.4rem;
+      font-family: system-ui, sans-serif;
+    }
+
+    .step p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    /* ── VERSE HIGHLIGHT ── */
+    .verse-block {
+      border-left: 3px solid var(--saffron);
+      padding: 1.25rem 1.5rem;
+      margin: 2.5rem 0;
+      background: rgba(232, 135, 26, 0.04);
+      border-radius: 0 8px 8px 0;
+    }
+
+    .verse-sanskrit {
+      font-size: 1rem;
+      color: var(--gold);
+      margin-bottom: 0.5rem;
+      font-style: italic;
+    }
+
+    .verse-translation {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      margin-bottom: 0.4rem;
+    }
+
+    .verse-ref {
+      font-family: system-ui, sans-serif;
+      font-size: 0.8rem;
+      color: var(--saffron);
+      letter-spacing: 0.05em;
+    }
+
+    /* ── CTA SECTION ── */
+    .cta-section {
+      text-align: center;
+      padding: 5rem 1.5rem;
+      max-width: 640px;
+      margin: 0 auto;
+    }
+
+    .cta-section h2 {
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      margin-bottom: 1rem;
+    }
+
+    .cta-section p {
+      color: var(--text-muted);
+      margin-bottom: 2rem;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 2rem 1.5rem;
+      text-align: center;
+      font-family: system-ui, sans-serif;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    footer a {
+      color: var(--gold);
+      text-decoration: none;
+    }
+
+    footer a:hover { text-decoration: underline; }
+
+    @media (max-width: 600px) {
+      nav { padding: 0.75rem 1rem; }
+      .hero { padding: 3.5rem 1rem 3rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a class="nav-logo" href="/">🪷 BhagavadGPT</a>
+    <a class="nav-cta" href="https://app.bhagvadgpt.in" rel="noopener">Open Chatbot →</a>
+  </nav>
+
+  <!-- HERO -->
+  <header class="hero">
+    <span class="hero-om" aria-hidden="true">ॐ</span>
+    <h1>Ancient Wisdom for <span>Modern Life</span></h1>
+    <p>
+      BhagavadGPT is a free AI spiritual guide that answers your questions
+      using the timeless teachings of the Bhagavad Gita — all 700 verses,
+      in Sanskrit and English.
+    </p>
+    <div class="hero-buttons">
+      <a class="btn-primary" href="https://app.bhagvadgpt.in">Start a Conversation</a>
+      <a class="btn-secondary" href="#how-it-works">How it works</a>
+    </div>
+  </header>
+
+  <div class="divider" aria-hidden="true">· · ·</div>
+
+  <!-- WHAT IS IT -->
+  <section aria-labelledby="about-heading">
+    <p class="section-label">What is BhagavadGPT</p>
+    <h2 id="about-heading">A spiritual companion grounded in scripture</h2>
+    <p class="lead">
+      The Bhagavad Gita is a 5,000-year-old dialogue between Arjuna and Lord Krishna on the
+      battlefield of Kurukshetra. Its teachings on duty, fear, purpose, and equanimity apply just
+      as deeply to the challenges of modern life. BhagavadGPT makes this wisdom accessible —
+      ask a question in plain English, receive a response rooted in specific verses.
+    </p>
+
+    <div class="verse-block">
+      <p class="verse-sanskrit">योगस्थः कुरु कर्माणि सङ्गं त्यक्त्वा धनञ्जय</p>
+      <p class="verse-translation">"Perform your actions established in yoga, abandoning attachment, O Dhananjaya."</p>
+      <p class="verse-ref">— Bhagavad Gita, Chapter 2, Verse 48</p>
+    </div>
+
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon" aria-hidden="true">📖</div>
+        <h3>All 700 Verses</h3>
+        <p>Every verse across all 18 chapters is indexed, tagged, and searchable. No verse is left out.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon" aria-hidden="true">🔍</div>
+        <h3>Semantic Search</h3>
+        <p>Ask naturally — about fear, purpose, grief, relationships, or work. The right verses surface automatically.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon" aria-hidden="true">🌐</div>
+        <h3>Sanskrit + English</h3>
+        <p>Every response includes the original Sanskrit shloka alongside its translation and context.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon" aria-hidden="true">🆓</div>
+        <h3>Completely Free</h3>
+        <p>No subscription, no payment, no limits. BhagavadGPT is free for everyone.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SAMPLE QUESTIONS -->
+  <div class="questions-section" aria-labelledby="questions-heading">
+    <div>
+      <p class="section-label">People ask</p>
+      <h2 id="questions-heading">What can you ask BhagavadGPT?</h2>
+      <p class="lead">From everyday struggles to life's deepest questions — the Gita has spoken to them all.</p>
+      <div class="questions-grid">
+        <div class="question-pill">How do I overcome fear and anxiety?</div>
+        <div class="question-pill">What is my purpose in life?</div>
+        <div class="question-pill">How do I deal with grief and loss?</div>
+        <div class="question-pill">Why do I feel so detached from everything?</div>
+        <div class="question-pill">How should I make a difficult decision?</div>
+        <div class="question-pill">What does the Gita say about work and success?</div>
+        <div class="question-pill">How do I find peace of mind?</div>
+        <div class="question-pill">What is karma according to Krishna?</div>
+        <div class="question-pill">How do I stop overthinking?</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- HOW IT WORKS -->
+  <section id="how-it-works" aria-labelledby="how-heading">
+    <p class="section-label">How it works</p>
+    <h2 id="how-heading">From your question to Gita wisdom in seconds</h2>
+    <p class="lead">BhagavadGPT uses a knowledge graph of all 700 Bhagavad Gita verses to match your question to the most relevant teachings.</p>
+
+    <div class="steps">
+      <div class="step">
+        <div class="step-number">1</div>
+        <h3>Ask your question</h3>
+        <p>Type anything on your mind — a struggle, a doubt, a life question. No special phrasing needed.</p>
+      </div>
+      <div class="step">
+        <div class="step-number">2</div>
+        <h3>Verses are matched</h3>
+        <p>The system finds the most relevant verses from all 18 chapters using semantic tag matching.</p>
+      </div>
+      <div class="step">
+        <div class="step-number">3</div>
+        <h3>Krishna responds</h3>
+        <p>You receive a personalised response grounded in those verses — with Sanskrit, translation, and explanation.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-section" aria-labelledby="cta-heading">
+    <p class="section-label">Begin your journey</p>
+    <h2 id="cta-heading">The Gita's wisdom is waiting for you</h2>
+    <p>Radhe Radhe. Ask your first question — it's free, it's instant, and it draws from 5,000 years of spiritual knowledge.</p>
+    <a class="btn-primary" href="https://app.bhagvadgpt.in">Open BhagavadGPT →</a>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>
+      © 2026 BhagavadGPT &nbsp;·&nbsp;
+      <a href="https://app.bhagvadgpt.in">Launch App</a> &nbsp;·&nbsp;
+      <a href="https://github.com/himanshupdev123/BhagavadGPT" rel="noopener">GitHub</a>
+    </p>
+    <p style="margin-top:0.5rem; font-size:0.8rem;">
+      Built with devotion. Grounded in the Bhagavad Gita — 18 chapters, 700 verses, one truth.
+    </p>
+  </footer>
+
+</body>
+</html>
